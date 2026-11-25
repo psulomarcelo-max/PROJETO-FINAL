@@ -1,0 +1,68 @@
+CLIENTE
+id_cliente	serial
+nome		Varchar(100)		
+cpf		Char(11)
+email		Varchar(150)
+senha_flash	Varchar(255)
+telefone	Varchar(15)
+cep		char(8)
+logradouro	Varchar(120)
+numero		Varchar(10)
+cidade		Varchar(80)
+uf		Char(2)
+criado em 	Timestamp
+
+
+FAVORITO
+id_favorito Serial
+id_cliente INT
+id_conta INT
+apelido Varchar(40)
+
+
+CONTA 
+id_conta	Serial(PK)
+numero		CHAR(9)UK
+id_cliente	INT	FK
+id_agencia	INT	FK
+senha_transacao	VARCHAR(255)
+saldo		NUMERIC(12,2)
+status		VARCHAR(10)
+aberta em	TIMESTAMP
+
+
+
+AGENCIA
+id_agencia	SERIAL (PK)
+numero		CHAR(4)UK
+nome 		VARCHAR(60)
+cidade
+uf
+
+TRANSFERENCIA
+id_transferencia SERIAL PK
+id_conta_origem	 INT FK
+id_conta_destino INT FK
+valor		NM(12,2)
+descrição	VARCHAR(80)
+realizada em	TIMESTAMP
+
+
+
+TIPO OPERACAO
+id_tipo SERIAL PK
+código	VARCHAR(12)UK
+DESCRICAO	VARCHAR(40)
+SINAL		SMALLINT
+
+OPERACAO
+id_operacao SERIAL PK
+id_conta    INT FK
+id_tipo     INT FK
+id_transferencia  INT FK
+valor NUMERIC(12,2)
+saldo_apos	Numeric(12,2)
+realizada em 	timestamp
+
+
+
